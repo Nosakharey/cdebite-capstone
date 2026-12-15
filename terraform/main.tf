@@ -75,4 +75,14 @@ resource "google_storage_bucket_iam_member" "member" {
   bucket = google_storage_bucket.raw_bucket.name
   role   = "roles/storage.objectUser"
   member = "serviceAccount:${google_service_account.service_account.email}"
+
+}
+
+resource "google_storage_hmac_key" "hmac_key_airbyte" {
+  service_account_email = google_service_account.service_account.email
+}
+
+
+resource "google_service_account_key" "json_key" {
+  service_account_id = google_service_account.service_account.name
 }
