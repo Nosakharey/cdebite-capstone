@@ -20,3 +20,11 @@ output "json_key_decode" {
   description = "value"
 
 }
+
+output "airflow_sa_json_key_decode" {
+  value       = base64decode(google_service_account_key.airflow_json_key.private_key)
+  sensitive   = true
+  description = "value"
+
+}
+

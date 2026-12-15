@@ -86,3 +86,36 @@ resource "google_storage_hmac_key" "hmac_key_airbyte" {
 resource "google_service_account_key" "json_key" {
   service_account_id = google_service_account.service_account.name
 }
+
+resource "google_service_account" "airflow_service_account" {
+  account_id   = "airflow-sa"
+  display_name = "airflow_Service Account"
+}
+
+
+resource "google_storage_bucket_iam_member" "airflow_member_iam" {
+  bucket = google_storage_bucket.raw_bucket.name
+  role   = "roles/storage.objectViewer"
+  member = "serviceAccount:${google_service_account.airflow_service_account.email}"
+
+}
+
+resource "google_bigquery_dataset_iam_member" "airflow_data_editor" {
+  dataset_id = google_bigquery_dataset.dataset["raw"].dataset_id
+  role       = "roles/bigquery.dataEditor"
+  member     = "serviceAccount:${google_service_account.airflow_service_account.email}"
+}
+
+
+resource "google_project_iam_member" "Airflow_job_user_project" {
+  project = var.project_id
+  role    = "roles/bigquery.jobUser"
+  member  = "serviceAccount:${google_service_account.airflow_service_account.email}"
+
+}
+
+resource "google_service_account_key" "airflow_json_key" {
+  service_account_id = google_service_account.airflow_service_account.name
+}
+
+  
