@@ -28,3 +28,9 @@ output "airflow_sa_json_key_decode" {
 
 }
 
+output "dbt_sa_json_key_decode" {
+  value       = base64decode(google_service_account_key.dbt_json_key.private_key)
+  sensitive   = true
+  description = "value"
+
+}

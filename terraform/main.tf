@@ -68,7 +68,7 @@ resource "google_bigquery_dataset" "dataset" {
 
 resource "google_service_account" "service_account" {
   account_id   = "airbyte-sa"
-  display_name = "airbyte_Service Account"
+  display_name = "airbyte_service_account"
 }
 
 resource "google_storage_bucket_iam_member" "member" {
@@ -107,7 +107,7 @@ resource "google_bigquery_dataset_iam_member" "airflow_data_editor" {
 }
 
 
-resource "google_project_iam_member" "Airflow_job_user_project" {
+resource "google_project_iam_member" "airflow_job_user_project" {
   project = var.project_id
   role    = "roles/bigquery.jobUser"
   member  = "serviceAccount:${google_service_account.airflow_service_account.email}"
@@ -118,4 +118,38 @@ resource "google_service_account_key" "airflow_json_key" {
   service_account_id = google_service_account.airflow_service_account.name
 }
 
-  
+
+resource "google_service_account" "dbt_service_account" {
+  account_id   = "dbt-sa"
+  display_name = "dbt_service_account"
+}
+
+
+resource "google_bigquery_dataset_iam_member" "dbt_data_viewer" {
+  dataset_id = google_bigquery_dataset.dataset["raw"].dataset_id
+  role       = "roles/bigquery.dataViewer"
+  member     = "serviceAccount:${google_service_account.dbt_service_account.email}"
+}
+
+resource "google_bigquery_dataset_iam_member" "dbt_data_editor" {
+  for_each   = setsubtract(var.datasets, ["raw"])
+  dataset_id = google_bigquery_dataset.dataset[each.key].dataset_id
+  role       = "roles/bigquery.dataEditor"
+  member     = "serviceAccount:${google_service_account.dbt_service_account.email}"
+}
+
+resource "google_project_iam_member" "dbt_job_user_project" {
+  project = var.project_id
+  role    = "roles/bigquery.jobUser"
+  member  = "serviceAccount:${google_service_account.dbt_service_account.email}"
+
+}
+
+resource "google_service_account_key" "dbt_json_key" {
+  service_account_id = google_service_account.dbt_service_account.name
+}
+
+moved {
+  from = google_project_iam_member.Airflow_job_user_project
+  to   = google_project_iam_member.airflow_job_user_project
+}
