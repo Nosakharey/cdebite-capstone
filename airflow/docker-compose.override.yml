@@ -1,0 +1,4 @@
+services:
+  scheduler:
+    volumes:
+      - ../credentials/:/usr/local/airflow/credentials/:ro
