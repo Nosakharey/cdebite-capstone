@@ -1,0 +1,11 @@
+models:
+  - name: stg_s3__app_events
+    description: one row per app event (deduplicated on event_id)
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+  - name: stg_s3__driver_gps_pings
+    description: one row per GPS ping (deduplicated on ping_id)
+    columns:
+      - name: ping_id
+        data_tests: [unique, not_null]

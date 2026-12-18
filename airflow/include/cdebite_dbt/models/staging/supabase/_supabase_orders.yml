@@ -1,0 +1,25 @@
+models:
+  - name: stg_supabase__orders
+    description: one row per orders
+    columns:
+      - name: order_id
+        data_tests:
+          [unique, not_null]
+      - name: order_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['placed','cancelled', 'preparing', 'delivered', 'picked_up']
+      - name: total_amount
+        data_tests:
+            [not_null]
+      - name: subtotal_amount
+        data_tests:
+            [not_null]
+      - name: discount_amount
+        data_tests:
+            [not_null]
+      - name: delivery_fee
+        data_tests:
+            [not_null]
+      

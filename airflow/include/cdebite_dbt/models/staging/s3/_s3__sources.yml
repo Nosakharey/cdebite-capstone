@@ -1,0 +1,24 @@
+sources:
+  - name: s3
+    database: "{{ env_var('GCP_PROJECT_ID', 'cdebite-capstone-517407') }}"
+    schema: raw
+    description: >
+      Event files from the CDEBite S3 bucket, synced by Airbyte to GCS, then loaded
+      by Airflow into BigQuery raw. Timestamps are UTC.
+    config:
+      loaded_at_field: _airbyte_extracted_at
+      freshness:
+        warn_after: {count: 1, period: day}
+        error_after: {count: 2, period: day}
+      meta:
+        owner: "Nosakharey"
+    tables:
+      - name: app_events
+        identifier: s3_app_events
+        description: >
+          Customer app activity events. Keys and duplicates still to be profiled.
+
+      - name: driver_gps_pings
+        identifier: s3_driver_gps_pings
+        description: >
+          Courier GPS location pings. Keys and duplicates still to be profiled.

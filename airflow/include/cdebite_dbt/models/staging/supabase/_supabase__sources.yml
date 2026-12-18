@@ -1,0 +1,57 @@
+sources:
+  - name: supabase
+    database: "{{ env_var('GCP_PROJECT_ID', 'cdebite-capstone-517407') }}"
+    schema: raw
+    description: >
+      CDEBite app database (Postgres on Supabase). Synced by Airbyte to GCS as
+      Parquet, then loaded by Airflow into BigQuery raw (WRITE_TRUNCATE over all files).
+      Incremental | Append streams keep every appended version of a row, so
+      deduplicate in staging. Timestamps are UTC.
+    config:
+      loaded_at_field: _airbyte_extracted_at
+      freshness:
+        warn_after: {count: 1, period: day}
+        error_after: {count: 2, period: day}
+      meta:
+        owner: "Nosakharey"
+    tables:
+      - name: users
+        identifier: supabase_users
+        description: >
+          Customers. Incremental | Append (cursor updated_at): one row per user version.
+          Key user_id. Source has 2,000 users; raw has 4,002 because of the Dec 17
+          re-snapshot plus boundary rows.
+
+      - name: restaurants
+        identifier: supabase_restaurants
+        description: >
+          Restaurant partners, including city (used to validate city-restricted promos).
+          Incremental | Append: deduplicate in staging.
+
+      - name: couriers
+        identifier: supabase_couriers
+        description: >
+          Delivery couriers (150 rows). Full Refresh | Overwrite: a single file per sync,
+          no duplicates expected.
+
+      - name: orders
+        identifier: supabase_orders
+        description: >
+          Hub table: FKs to users, restaurants and couriers. Incremental | Append.
+          Known issues: promo_code casing is inconsistent (normalise with UPPER(TRIM()));
+          some orders are stuck in 'placed' with no courier and placed_at = updated_at
+          (likely abandoned); discounts are applied as 15% of subtotal capped at EUR 7
+          for every code, which doesn't match the promo sheet.
+          subtotal + delivery_fee - discount = total holds.
+
+      - name: order_items
+        identifier: supabase_order_items
+        description: >
+          Line items, many per order. Incremental | Append: deduplicate in staging.
+
+      - name: payments
+        identifier: supabase_payments
+        description: >
+          Payment attempts, many per order. attempt_number starts at 1; retries
+          (attempt_number >= 2) include failures across all payment methods.
+          Incremental | Append: deduplicate in staging.

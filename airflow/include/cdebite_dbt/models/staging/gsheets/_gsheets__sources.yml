@@ -1,0 +1,38 @@
+sources:
+  - name: gsheets
+    database: "{{ env_var('GCP_PROJECT_ID', 'cdebite-capstone-517407') }}"
+    schema: raw
+    description: >
+      Operations team Google Sheets, synced by Airbyte (Full Refresh | Overwrite)
+      to GCS, then loaded by Airflow into BigQuery raw. generation_id increases on
+      every sync, which is expected for Overwrite.
+    config:
+      loaded_at_field: _airbyte_extracted_at
+      freshness:
+        warn_after: {count: 1, period: day}
+        error_after: {count: 2, period: day}
+      meta:
+        owner: "Nosakharey"
+    tables:
+      - name: marketing_campaigns_promos
+        identifier: gsheets_marketing_campaigns_promos
+        description: >
+          Planned promo rules: discount type and value, minimum subtotal (12), city
+          restriction (LUNCH10 Coimbra; WEEKEND5 and SAVE20 Lisbon), valid
+          2026-09-26 to 2026-11-16. Code casing is inconsistent: normalise with UPPER(TRIM()).
+
+      - name: restaurant_commission_contracts
+        identifier: gsheets_restuarant_commission_contracts
+        description: >
+          Commission terms per restaurant. The raw table name keeps the sheet's
+          typo ("restuarant"); use this clean name everywhere else.
+
+      - name: courier_shifts_incentives
+        identifier: gsheets_courier_shifts_incentives
+        description: >
+          Courier shifts and incentive payments.
+
+      - name: support_refunds_disputes
+        identifier: gsheets_support_refunds_disputes
+        description: >
+          Customer support refunds and disputes. Join keys to orders still to be profiled.

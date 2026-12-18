@@ -1,0 +1,26 @@
+cdebite_dbt:
+  target: "{{ env_var('DBT_TARGET', 'dev') }}"
+
+  meta:
+    base: &base
+      type: bigquery
+      method : service-account
+      project : "{{ env_var('GCP_PROJECT_ID', 'cdebite-capstone-517407') }}"
+      keyfile :  "{{ env_var('DBT_KEYFILE') }}"
+      location : "{{ env_var('GCP_LOCATION', 'europe-west3') }}"
+      threads : 4
+  
+
+  outputs:
+    dev:
+      <<: *base
+      dataset: dev
+      
+    ci:
+      <<: *base
+      dataset: ci
+
+    prod:
+      <<: *base
+      dataset: prod
+

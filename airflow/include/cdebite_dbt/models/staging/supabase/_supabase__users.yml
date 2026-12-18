@@ -1,0 +1,12 @@
+models:
+  - name: stg_supabase__users
+    description: one row per user
+    columns:
+      - name: user_id
+        data_tests:
+          [unique, not_null]
+      - name: account_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['suspended','active', 'deleted']
