@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: "One row per order. Money, timings, promo checks and net margin (delivered orders only)."
+    columns:
+      - name: order_id
+        description: "Primary key. One row per order."
+        data_tests:
+          - unique
+          - not_null
+      - name: commission_rate
+        data_tests:
+          - not_null

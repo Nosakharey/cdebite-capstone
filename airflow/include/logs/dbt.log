@@ -1,0 +1,28 @@
+[0m09:14:33.565816 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x776aef5a8ef0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x776aed2affb0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x776aed5aa480>]}
+
+
+============================== 09:14:33.585139 | 00947dbe-1845-48b1-b848-e108d5639281 ==============================
+[0m09:14:33.585139 [info ] [MainThread]: Running with dbt=1.12.8
+[0m09:14:33.586527 [debug] [MainThread]: running dbt with arguments {'indirect_selection': 'eager', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'warn_error': 'None', 'introspect': 'True', 'version_check': 'True', 'invocation_command': 'dbt init cdebite_dbt --skip-profile-setup', 'partial_parse': 'True', 'profiles_dir': '/home/godwinnosa/.dbt', 'use_experimental_parser': 'False', 'log_format': 'default', 'debug': 'False', 'log_cache_events': 'False', 'quiet': 'False', 'send_anonymous_usage_stats': 'True', 'write_json': 'True', 'use_colors': 'True', 'no_print': 'None', 'empty': 'None', 'printer_width': '80', 'fail_fast': 'False', 'hints_enabled': 'True', 'log_path': 'logs', 'target_path': 'None', 'maximum_seed_size_mib': '1', 'static_parser': 'True', 'cache_selected_only': 'False'}
+[0m09:14:33.688098 [debug] [MainThread]: Starter project path: /home/godwinnosa/desktop/cdebite-capstone/.venv/lib/python3.12/site-packages/dbt/include/starter_project
+[0m09:14:33.718424 [info ] [MainThread]: Your new dbt project "cdebite_dbt" was created!
+Initialized new project in /home/godwinnosa/desktop/cdebite-capstone/airflow/include/cdebite_dbt/cdebite_dbt
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m09:14:33.722558 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": true, "command_wall_clock_time": 0.52309036, "process_in_blocks": "1248", "process_kernel_time": 3.339048, "process_mem_max_rss": "106908", "process_out_blocks": "64", "process_user_time": 5.347844}
+[0m09:14:33.723442 [debug] [MainThread]: Command `dbt init` succeeded at 09:14:33.723309 after 0.52 seconds
+[0m09:14:33.724041 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x776aec920800>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x776aed6eede0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x776aed6ec860>]}
+[0m09:14:33.725368 [debug] [MainThread]: Flushing usage events
+[0m09:14:35.769422 [debug] [MainThread]: An error was encountered while trying to flush usage events

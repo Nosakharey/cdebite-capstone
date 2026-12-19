@@ -1,0 +1,16 @@
+[0m08:16:36.690278 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ed0f9d02a20>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ed0fb30bfe0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ed0fb4b0380>]}
+
+
+============================== 08:16:36.713029 | d80b4e11-6f2c-4aca-bd0d-c8067e58cc2a ==============================
+[0m08:16:36.713029 [info ] [MainThread]: Running with dbt=1.12.8
+[0m08:16:36.713826 [debug] [MainThread]: running dbt with arguments {'quiet': 'False', 'log_format': 'default', 'version_check': 'True', 'log_cache_events': 'False', 'use_colors': 'True', 'debug': 'False', 'fail_fast': 'False', 'indirect_selection': 'eager', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'log_path': 'logs', 'no_print': 'None', 'write_json': 'True', 'target_path': 'None', 'introspect': 'True', 'printer_width': '80', 'static_parser': 'True', 'hints_enabled': 'True', 'cache_selected_only': 'False', 'maximum_seed_size_mib': '1', 'invocation_command': "dbt show --profiles-dir . --inline select max(attempt_number) as max_attempt from {{ ref('stg_supabase__payments') }}", 'profiles_dir': '.', 'use_experimental_parser': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'empty': 'None', 'warn_error': 'None'}
+[0m08:16:36.714471 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path /home/godwinnosa/desktop/cdebite-capstone/dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m08:16:36.717856 [debug] [MainThread]: Resource report: {"command_name": "show", "command_success": false, "command_wall_clock_time": 0.17994107, "process_in_blocks": "74576", "process_kernel_time": 3.491858, "process_mem_max_rss": "105708", "process_out_blocks": "8", "process_user_time": 2.200501}
+[0m08:16:36.718626 [debug] [MainThread]: Command `dbt show` failed at 08:16:36.718442 after 0.18 seconds
+[0m08:16:36.719197 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ed0f9d02a20>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ed0faffa690>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ed0f9aa7860>]}
+[0m08:16:36.719718 [debug] [MainThread]: Flushing usage events
+[0m08:16:39.101790 [debug] [MainThread]: An error was encountered while trying to flush usage events

@@ -1,0 +1,23 @@
+models:
+  - name: int_payments__per_order
+    description: one row per order that has at least one payment attempt
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+  - name: int_order_items__per_order
+    description: one row per order with items
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+
+  - name: int_refunds__per_order
+    description: one row per order with refund tickets
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+
+  - name: int_orders__enriched
+    description: one row per order, all order-level facts joined
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
