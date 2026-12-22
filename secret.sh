@@ -1,1 +1,0 @@
-export DBT_KEYFILE=/home/godwinnosa/desktop/cdebite-capstone/credentials/dbt-sa.json
