@@ -1,20 +1,39 @@
-from airflow.sdk import DAG
-from pendulum import datetime
 from datetime import timedelta
-from airflow.providers.google.cloud.transfers.gcs_to_bigquery import GCSToBigQueryOperator
-from airflow.providers.airbyte.operators.airbyte import AirbyteTriggerSyncOperator
 
-from include.config import (
- GCS_BUCKET_NAME,
-  PROJECT_ID, DATASET_NAME
+from airflow.providers.airbyte.operators.airbyte import AirbyteTriggerSyncOperator
+from airflow.providers.google.cloud.transfers.gcs_to_bigquery import (
+    GCSToBigQueryOperator,
 )
+from airflow.providers.smtp.notifications.smtp import send_smtp_notification
+from airflow.providers.standard.operators.bash import BashOperator
+from airflow.sdk import DAG
+from include.config import DATASET_NAME, GCS_BUCKET_NAME, PROJECT_ID
+from pendulum import datetime
 
 default_args = {
     "owner" : "cde-bite-de",
     "depends_on_past": False,
     "retries": 2,
-    "retry_delay": timedelta(minutes=5)
+    "retry_delay": timedelta(minutes=5),
+    "on_failure_callback": send_smtp_notification(
+        from_email="godwinnosa53@gmail.com",
+        to="godwinnosa53@gmail.com",
+        subject="[CDEBite pipeline FAILED] {{ dag.dag_id }} / {{ ti.task_id }}",
+        html_content=(
+            "Task <b>{{ ti.task_id }}</b> failed after all retries.<br>"
+            "Run: {{ run_id }}<br>"
+            "Check the task log in the Airflow UI."
+        ),
+    ),
+    
 }
+
+DBT_BIN = "/usr/local/airflow/dbt_venv/bin/dbt"
+DBT_DIR = "/usr/local/airflow/include/cdebite_dbt"
+DBT_FLAGS = (
+    f"--project-dir {DBT_DIR} --profiles-dir {DBT_DIR} --target prod "
+    "--log-path /tmp/dbt_logs --target-path /tmp/dbt_target"
+)
 
 
 CONNECTIONS = [
@@ -61,34 +80,57 @@ CONNECTIONS = [
 ]
         
 
-with DAG (
+with DAG(
     dag_id="gcs_to_bigquery",
-    start_date=datetime(2026, 12,16 ),
+    start_date=datetime(2026, 12, 16),
     schedule="@daily",
     default_args=default_args,
     catchup=False,
-    max_active_tasks=1, 
-    tags = ["cdebite", "ingestion"]
+    max_active_tasks=1,
+    tags=["cdebite", "ingestion", "dbt"],
+    on_success_callback=send_smtp_notification(
+        from_email="godwinnosa53@gmail.com",
+        to="godwinnosa53@gmail.com",
+        subject="[CDEBite pipeline OK] {{ dag.dag_id }} run succeeded",
+        html_content=(
+            "All tasks succeeded: syncs, loads, dbt freshness and dbt build.<br>"
+            "Run: {{ run_id }}<br>"
+            "marts are refreshed and ready."
+        ),
+    ),
 ) as dags:
 
 # Task 1 : sync source file to GCS
+    load_tasks = []                                             
 
-    for connection in CONNECTIONS:
-        sync = AirbyteTriggerSyncOperator(
-            task_id = f"sync_{connection["name"]}",
-            airbyte_conn_id = "airbyte_airflow_connection",
-            connection_id = connection["connection_id"]
+    for connection in CONNECTIONS:                               
+        sync = AirbyteTriggerSyncOperator(                       
+            task_id=f"sync_{connection['name']}",
+            airbyte_conn_id="airbyte_airflow_connection",
+            connection_id=connection["connection_id"],
         )
-# Task 2 : load gcs into bigquery        
-        for table in connection['tables']:
-            load_gcs_to_bigquery = GCSToBigQueryOperator(
-                    task_id=f"load_{connection["source"]}_{table}",
-                    bucket=GCS_BUCKET_NAME,
-                     source_objects=[f"landing/raw/{connection["source"]}/{table}/*.parquet"],
-                    source_format= "PARQUET",
-                    destination_project_dataset_table=f"{PROJECT_ID}.{DATASET_NAME}.{connection["source"]}_{table}",
-                    write_disposition="WRITE_TRUNCATE",
+
+# Task 2 : load gcs into bigquery
+        for table in connection["tables"]:                       
+            load_gcs_to_bigquery = GCSToBigQueryOperator(        
+                task_id=f"load_{connection['source']}_{table}",
+                bucket=GCS_BUCKET_NAME,
+                source_objects=[f"landing/raw/{connection['source']}/{table}/*.parquet"],
+                source_format="PARQUET",
+                destination_project_dataset_table=f"{PROJECT_ID}.{DATASET_NAME}.{connection['source']}_{table}",
+                write_disposition="WRITE_TRUNCATE",
             )
+            sync >> load_gcs_to_bigquery                        
+            load_tasks.append(load_gcs_to_bigquery)           
+    dbt_source_freshness = BashOperator(                        
+        task_id="dbt_source_freshness",
+        bash_command=f"{DBT_BIN} source freshness {DBT_FLAGS}",
+    )
 
+# Task 4 : build and test all dbt models into prod
+    dbt_build = BashOperator(                                    # 4 spaces: ONCE
+        task_id="dbt_build",
+        bash_command=f"{DBT_BIN} build {DBT_FLAGS}",
+    )
 
-            sync >> load_gcs_to_bigquery 
+    load_tasks >> dbt_source_freshness >> dbt_build             

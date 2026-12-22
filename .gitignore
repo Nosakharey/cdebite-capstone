@@ -8,4 +8,5 @@ __pycache__/
 *key*.json
 credentials/
 .ipynb
-secrets.sh
+secret.sh
+logs/
