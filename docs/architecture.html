@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}body{background:#f6f8fc;margin:0;overflow:hidden;display:flex;align-items:center;justify-content:center;}#stage{width:2400px;height:1420px;flex:none;transform-origin:center center;background:#f6f8fc;font-family:Inter,sans-serif;color:#0f172a;position:relative;overflow:hidden}
+.abs{position:absolute}
+.title{left:60px;top:34px;font-size:46px;font-weight:800;letter-spacing:-0.5px;color:#0f172a}
+.title span{color:#0284c7}
+.sub{left:62px;top:98px;font-size:21px;color:#64748b}
+.badge{right:60px;top:44px;padding:10px 20px;border:2px solid #cbd5e1;border-radius:999px;font-size:18px;color:#334155;font-weight:600}
+.badge b{color:#34d399}
+.stage{font-size:15px;font-weight:800;letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.num{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#ffffff;font-size:16px;font-weight:800}
+.card{box-shadow:0 6px 18px rgba(15,23,42,.07);border-radius:18px;padding:18px 20px;background:#ffffff;border:2px solid #e2e8f0}
+.card h3{font-size:22px;font-weight:700;color:#0f172a;margin-bottom:4px}
+.card .tool{font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.card p{font-size:16px;color:#475569;line-height:1.45}
+.chip{display:inline-block;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700;margin:6px 6px 0 0}
+.ico{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;float:right;margin-left:10px}
+.band{border-radius:20px;border:2px dashed #cbd5e1;background:#fbfcfe}
+.pc{box-shadow:0 6px 18px rgba(15,23,42,.07);border-radius:16px;padding:16px 18px;background:#ffffff;border:2px solid #e2e8f0}
+.pc .k{font-size:13px;font-weight:800;letter-spacing:1.5px}
+.pc .v{font-size:30px;font-weight:800;color:#0f172a;margin:2px 0}
+.pc .d{font-size:14px;color:#475569;line-height:1.35}
+.uc{box-shadow:0 6px 18px rgba(15,23,42,.06);border-radius:16px;padding:16px 18px;background:#ffffff;border:2px solid #e2e8f0;height:168px}
+.uc h4{font-size:19px;color:#0f172a;margin:8px 0 6px}
+.uc p{font-size:14.5px;color:#475569;line-height:1.45}
+.lbl{font-size:14px;font-weight:700;padding:4px 10px;border-radius:8px;background:#ffffff;border:1.5px solid}
+</style></head><body><div id="stage">
+
+<div class="abs title">CDEBite Data Platform <span>· Batch ELT on Google Cloud</span></div>
+<div class="abs sub">How raw data from 3 systems becomes one tested fact table that answers CDEBite's 4 business problems</div>
+<div class="abs badge">Runs daily &nbsp;·&nbsp; <b>15,500 orders</b> &nbsp;·&nbsp; 17 models &nbsp;·&nbsp; 53 tests</div>
+
+<!-- SVG connector layer -->
+<svg class="abs" style="left:0;top:0" width="2400" height="1420">
+ <defs>
+  <marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#38bdf8"/></marker>
+  <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a78bfa"/></marker>
+  <marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#60a5fa"/></marker>
+  <marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#fb923c"/></marker>
+  <marker id="a5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#34d399"/></marker>
+  <marker id="a6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2dd4bf"/></marker>
+ </defs>
+ <!-- glow lanes (wide, faint) -->
+ <g fill="none" stroke-linecap="round" opacity="0.13" stroke-width="22">
+  <path d="M370,455 C400,455 400,640 432,640" stroke="#38bdf8"/>
+  <path d="M370,640 L432,640" stroke="#38bdf8"/>
+  <path d="M370,825 C400,825 400,640 432,640" stroke="#38bdf8"/>
+  <path d="M672,640 L738,640" stroke="#a78bfa"/>
+  <path d="M988,640 L1058,640" stroke="#60a5fa"/>
+  <path d="M1308,640 C1340,640 1340,468 1378,468" stroke="#fb923c"/>
+  <path d="M1712,805 C1745,805 1745,500 1790,500" stroke="#34d399"/>
+ </g>
+ <!-- main flow lines -->
+ <g fill="none" stroke-width="4" stroke-linecap="round">
+  <path id="f0" d="M370,455 C400,455 400,640 428,640" stroke="#38bdf8" marker-end="url(#a1)"/>
+    <path id="f1" d="M370,640 L428,640" stroke="#38bdf8" marker-end="url(#a1)"/>
+    <path id="f2" d="M370,825 C400,825 400,640 428,640" stroke="#38bdf8" marker-end="url(#a1)"/>
+    <path id="f3" d="M672,640 L734,640" stroke="#a78bfa" marker-end="url(#a2)"/>
+    <path id="f4" d="M988,640 L1054,640" stroke="#60a5fa" marker-end="url(#a3)"/>
+    <path id="f5" d="M1308,640 C1340,640 1340,468 1374,468" stroke="#fb923c" marker-end="url(#a4)"/>
+    <path id="f6" d="M1540,534 L1540,566" stroke="#fb923c" marker-end="url(#a4)"/>
+    <path id="f7" d="M1540,704 L1540,736" stroke="#fb923c" marker-end="url(#a4)"/>
+    <path id="f8" d="M1712,805 C1745,805 1745,500 1786,500" stroke="#34d399" marker-end="url(#a5)"/>
+    <path id="f9" d="M1712,805 C1745,805 1745,770 1786,770" stroke="#34d399" marker-end="url(#a5)"/>
+ </g>
+  <g id="dots"><circle r="7" fill="#38bdf8" stroke="#ffffff" stroke-width="2.5"><animateMotion dur="2.4s" begin="-0s" repeatCount="indefinite"><mpath href="#f0"/></animateMotion></circle><circle r="7" fill="#38bdf8" stroke="#ffffff" stroke-width="2.5"><animateMotion dur="2.4s" begin="-0.8s" repeatCount="indefinite"><mpath href="#f0"/></animateMotion></circle><circle r="7" fill="#38bdf8" stroke="#ffffff" stroke-width="2.5"><animateMotion dur="2.4s" begin="-1.6s" repeatCount="indefinite"><mpath href="#f0"/></animateMotion></circle><circle r="7" fill="#38bdf8" stroke="#ffffff" stroke-width="2.5"><animateMotion dur="2.4s" begin="-0s" repeatCount="indefinite"><mpath href="#f1"/></animateMotion></circle><circle r="7" fill="#38bdf8" stroke="#ffffff" stroke-width="2.5"><animateMotion dur="2.4s" begin="-0.8s" repeatCount="indefinite"><mpath href="#f1"/></animateMotion></circle><circle r="7" fill="#38bdf8" stroke="#ffffff" stroke-width="2.5"><animateMotion dur="2.4s" begin="-1.6s" repeatCount="indefinite"><mpath href="#f1"/></animateMotion></circle><circle r="7" fill="#38bdf8" stroke="#ffffff" stroke-width="2.5"><animateMotion dur="2.4s" begin="-0s" repeatCount="indefinite"><mpath href="#f2"/></animateMotion></circle><circle r="7" fill="#38bdf8" stroke="#ffffff" stroke-width="2.5"><animateMotion dur="2.4s" begin="-0.8s" repeatCount="indefinite"><mpath href="#f2"/></animateMotion></circle><circle r="7" fill="#38bdf8" stroke="#ffffff" stroke-width="2.5"><animateMotion dur="2.4s" begin="-1.6s" repeatCount="indefinite"><mpath href="#f2"/></animateMotion></circle><circle r="7" fill="#a78bfa" stroke="#ffffff" stroke-width="2.5"><animateMotion dur="2.4s" begin="-0s" repeatCount="indefinite"><mpath href="#f3"/></animateMotion></circle><circle r="7" fill="#a78bfa" stroke="#ffffff" stroke-width="2.5"><animateMotion dur="2.4s" begin="-0.8s" repeatCount="indefinite"><mpath href="#f3"/></animateMotion></circle><circle r="7" fill="#a78bfa" stroke="#ffffff" stroke-width="2.5"><animateMotion dur="2.4s" begin="-1.6s" repeatCount="indefinite"><mpath href="#f3"/></animateMotion></circle><circle r="7" fill="#60a5fa" stroke="#ffffff" stroke-width="2.5"><animateMotion dur="2.4s" begin="-0s" repeatCount="indefinite"><mpath href="#f4"/></animateMotion></circle><circle r="7" fill="#60a5fa" stroke="#ffffff" stroke-width="2.5"><animateMotion dur="2.4s" begin="-0.8s" repeatCount="indefinite"><mpath href="#f4"/></animateMotion></circle><circle r="7" fill="#60a5fa" stroke="#ffffff" stroke-width="2.5"><animateMotion dur="2.4s" begin="-1.6s" repeatCount="indefinite"><mpath href="#f4"/></animateMotion></circle><circle r="7" fill="#fb923c" stroke="#ffffff" stroke-width="2.5"><animateMotion dur="2.4s" begin="-0s" repeatCount="indefinite"><mpath href="#f5"/></animateMotion></circle><circle r="7" fill="#fb923c" stroke="#ffffff" stroke-width="2.5"><animateMotion dur="2.4s" begin="-0.8s" repeatCount="indefinite"><mpath href="#f5"/></animateMotion></circle><circle r="7" fill="#fb923c" stroke="#ffffff" stroke-width="2.5"><animateMotion dur="2.4s" begin="-1.6s" repeatCount="indefinite"><mpath href="#f5"/></animateMotion></circle><circle r="7" fill="#fb923c" stroke="#ffffff" stroke-width="2.5"><animateMotion dur="2.4s" begin="-0s" repeatCount="indefinite"><mpath href="#f6"/></animateMotion></circle><circle r="7" fill="#fb923c" stroke="#ffffff" stroke-width="2.5"><animateMotion dur="2.4s" begin="-0.8s" repeatCount="indefinite"><mpath href="#f6"/></animateMotion></circle><circle r="7" fill="#fb923c" stroke="#ffffff" stroke-width="2.5"><animateMotion dur="2.4s" begin="-1.6s" repeatCount="indefinite"><mpath href="#f6"/></animateMotion></circle><circle r="7" fill="#fb923c" stroke="#ffffff" stroke-width="2.5"><animateMotion dur="2.4s" begin="-0s" repeatCount="indefinite"><mpath href="#f7"/></animateMotion></circle><circle r="7" fill="#fb923c" stroke="#ffffff" stroke-width="2.5"><animateMotion dur="2.4s" begin="-0.8s" repeatCount="indefinite"><mpath href="#f7"/></animateMotion></circle><circle r="7" fill="#fb923c" stroke="#ffffff" stroke-width="2.5"><animateMotion dur="2.4s" begin="-1.6s" repeatCount="indefinite"><mpath href="#f7"/></animateMotion></circle><circle r="7" fill="#34d399" stroke="#ffffff" stroke-width="2.5"><animateMotion dur="2.4s" begin="-0s" repeatCount="indefinite"><mpath href="#f8"/></animateMotion></circle><circle r="7" fill="#34d399" stroke="#ffffff" stroke-width="2.5"><animateMotion dur="2.4s" begin="-0.8s" repeatCount="indefinite"><mpath href="#f8"/></animateMotion></circle><circle r="7" fill="#34d399" stroke="#ffffff" stroke-width="2.5"><animateMotion dur="2.4s" begin="-1.6s" repeatCount="indefinite"><mpath href="#f8"/></animateMotion></circle><circle r="7" fill="#34d399" stroke="#ffffff" stroke-width="2.5"><animateMotion dur="2.4s" begin="-0s" repeatCount="indefinite"><mpath href="#f9"/></animateMotion></circle><circle r="7" fill="#34d399" stroke="#ffffff" stroke-width="2.5"><animateMotion dur="2.4s" begin="-0.8s" repeatCount="indefinite"><mpath href="#f9"/></animateMotion></circle><circle r="7" fill="#34d399" stroke="#ffffff" stroke-width="2.5"><animateMotion dur="2.4s" begin="-1.6s" repeatCount="indefinite"><mpath href="#f9"/></animateMotion></circle></g>
+ <!-- orchestration dashed control lines -->
+ <g fill="none" stroke="#2dd4bf" stroke-width="2.5" stroke-dasharray="3 8" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="22" to="0" dur="0.8s" repeatCount="indefinite"/>
+  <path d="M552,270 L552,556" marker-end="url(#a6)"/>
+  <path d="M1020,270 L1020,600" marker-end="url(#a6)"/>
+  <path d="M1640,270 L1640,354" marker-end="url(#a6)"/>
+ </g>
+</svg>
+
+<!-- orchestration band -->
+<div class="abs band" style="left:400px;top:150px;width:1320px;height:120px;border-color:#99f6e4;background:#f0fdfa"></div>
+<div class="abs" style="left:426px;top:166px;display:flex;align-items:center;gap:16px">
+ <div class="ico" style="float:none;background:#ccfbf1;margin:0"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+ <div><div class="stage" style="color:#0f766e">Orchestration · Apache Airflow 3 (Astro) · daily DAG</div>
+ <div style="font-size:15px;color:#115e59;margin-top:4px">retries ×2 (5 min) · email alert on failure · email on success</div></div>
+</div>
+<div class="abs" style="left:426px;top:224px;display:flex;gap:12px;align-items:center;font-size:16px;font-weight:700">
+ <span class="lbl" style="border-color:#a78bfa;color:#6d28d9">6 Airbyte syncs</span><span style="color:#0f766e">→</span>
+ <span class="lbl" style="border-color:#60a5fa;color:#1d4ed8">12 GCS → BigQuery loads</span><span style="color:#0f766e">→</span>
+ <span class="lbl" style="border-color:#fb923c;color:#c2410c">dbt source freshness</span><span style="color:#0f766e">→</span>
+ <span class="lbl" style="border-color:#fb923c;color:#c2410c">dbt build --target prod</span><span style="color:#0f766e">→</span>
+ <span class="lbl" style="border-color:#34d399;color:#047857">marts refreshed ✓</span>
+</div>
+
+<!-- stage headers -->
+<div class="abs stage" style="left:60px;top:310px;color:#0284c7"><div class="num" style="background:#0284c7">1</div>Sources</div>
+<div class="abs stage" style="left:432px;top:310px;color:#7c3aed"><div class="num" style="background:#7c3aed">2</div>Ingest</div>
+<div class="abs stage" style="left:738px;top:310px;color:#2563eb"><div class="num" style="background:#2563eb">3</div>Data lake</div>
+<div class="abs stage" style="left:1058px;top:310px;color:#4f46e5"><div class="num" style="background:#4f46e5">4</div>Warehouse</div>
+<div class="abs stage" style="left:1378px;top:310px;color:#ea580c"><div class="num" style="background:#ea580c">5</div>Transform</div>
+<div class="abs stage" style="left:1790px;top:310px;color:#059669"><div class="num" style="background:#059669">6</div>Serve &amp; business value</div>
+
+<!-- 1 sources -->
+<div class="abs card" style="left:60px;top:380px;width:310px;height:150px;border-color:#bae6fd">
+ <div class="ico" style="background:#bae6fd"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
+ <div class="tool" style="color:#0369a1">Supabase · PostgreSQL</div><h3>App database</h3>
+ <p>users, restaurants, couriers, orders, order items, payments</p></div>
+<div class="abs card" style="left:60px;top:565px;width:310px;height:150px;border-color:#bae6fd">
+ <div class="ico" style="background:#bae6fd"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="2"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg></div>
+ <div class="tool" style="color:#0369a1">AWS S3 · Parquet files</div><h3>App telemetry</h3>
+ <p>app events (funnel) and courier GPS pings</p></div>
+<div class="abs card" style="left:60px;top:750px;width:310px;height:150px;border-color:#bae6fd">
+ <div class="ico" style="background:#bae6fd"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></svg></div>
+ <div class="tool" style="color:#0369a1">Google Sheets × 4</div><h3>Ops spreadsheets</h3>
+ <p>promos, commission contracts, courier shifts, refunds</p></div>
+
+<!-- 2 ingest -->
+<div class="abs card" style="left:432px;top:540px;width:240px;height:200px;border-color:#ddd6fe;background:#f5f3ff">
+ <div class="ico" style="background:#ddd6fe"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="2"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></div>
+ <div class="tool" style="color:#6d28d9">Airbyte</div><h3>Extract &amp; load</h3>
+ <p>incremental syncs + load metadata on every row</p>
+ <span class="chip" style="background:#ede9fe;color:#5b21b6">6 connections</span></div>
+
+<!-- 3 lake -->
+<div class="abs card" style="left:738px;top:540px;width:250px;height:200px;border-color:#bfdbfe;background:#eff6ff">
+ <div class="ico" style="background:#bfdbfe"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><path d="M3 7h18l-2 13H5L3 7z"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/></svg></div>
+ <div class="tool" style="color:#1d4ed8">Google Cloud Storage</div><h3>Raw landing zone</h3>
+ <p>Parquet, one folder per source/table; replayable history</p></div>
+
+<!-- 4 warehouse -->
+<div class="abs card" style="left:1058px;top:540px;width:250px;height:200px;border-color:#c7d2fe;background:#eef2ff">
+ <div class="ico" style="background:#c7d2fe"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4338ca" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg></div>
+ <div class="tool" style="color:#4338ca">BigQuery · raw</div><h3>12 raw tables</h3>
+ <p>loaded with WRITE_TRUNCATE, so every rerun gives the same result</p></div>
+
+<!-- 5 transform -->
+<div class="abs band" style="left:1370px;top:356px;width:342px;height:548px;border-color:#fed7aa;background:#fff7ed"></div>
+<div class="abs" style="left:1392px;top:368px;font-size:14px;font-weight:800;letter-spacing:1px;color:#c2410c">dbt CORE 1.12 · BIGQUERY ADAPTER</div>
+<div class="abs card" style="left:1388px;top:400px;width:306px;height:134px;border-color:#fed7aa;background:#ffffff">
+ <div class="tool" style="color:#c2410c">Staging · 12 views</div><h3>Clean &amp; trust</h3>
+ <p>cast, trim, dedup retries / re-reads, test keys</p></div>
+<div class="abs card" style="left:1388px;top:570px;width:306px;height:134px;border-color:#fed7aa;background:#ffffff">
+ <div class="tool" style="color:#c2410c">Intermediate · 4 ephemeral</div><h3>Combine</h3>
+ <p>aggregate to order grain, enrich, as-of contract join</p></div>
+<div class="abs card" style="left:1388px;top:736px;width:306px;height:158px;border-color:#ea580c;background:#ffedd5">
+ <div class="tool" style="color:#c2410c">Marts · table</div><h3>fct_orders</h3>
+ <p>commission, discount gap, net margin, one row per order</p>
+ <span class="chip" style="background:#ffedd5;color:#9a3412">53 tests</span><span class="chip" style="background:#ffedd5;color:#9a3412">freshness</span></div>
+
+<!-- 6 serve -->
+<div class="abs card" style="left:1790px;top:380px;width:550px;height:240px;border-color:#a7f3d0;background:#ecfdf5">
+ <div class="tool" style="color:#047857">Power BI · analysts · stakeholders</div><h3>One trusted table for decisions</h3>
+ <p style="margin-bottom:12px">Leadership reads marts only. No more reconciling spreadsheets by hand.</p>
+ <svg width="500" height="92" viewBox="0 0 500 92">
+  <g fill="#34d399"><rect x="0" y="40" width="34" height="52" rx="4" opacity=".55"/><rect x="46" y="22" width="34" height="70" rx="4" opacity=".7"/><rect x="92" y="50" width="34" height="42" rx="4" opacity=".55"/><rect x="138" y="8" width="34" height="84" rx="4"/></g>
+  <path d="M200,70 C240,30 270,80 310,40 S380,10 420,30 S470,60 500,20" fill="none" stroke="#38bdf8" stroke-width="4"/>
+  <circle cx="500" cy="20" r="6" fill="#38bdf8"/>
+ </svg></div>
+<div class="abs pc" style="left:1790px;top:650px;width:268px;height:120px;border-color:#a7f3d0">
+ <div class="k" style="color:#047857">P1 · PROFITABILITY</div><div class="v">€15.98</div><div class="d">net margin per delivered order</div></div>
+<div class="abs pc" style="left:2072px;top:650px;width:268px;height:120px;border-color:#a7f3d0">
+ <div class="k" style="color:#047857">P2 · DELIVERY DELAYS</div><div class="v">52% courier</div><div class="d">of delivery time; slowest 10% = 64+ min</div></div>
+<div class="abs pc" style="left:1790px;top:784px;width:268px;height:120px;border-color:#a7f3d0">
+ <div class="k" style="color:#047857">P3 · MARKETING</div><div class="v">44%</div><div class="d">of promo orders used in the wrong city</div></div>
+<div class="abs pc" style="left:2072px;top:784px;width:268px;height:120px;border-color:#a7f3d0">
+ <div class="k" style="color:#047857">P4 · DATA RELIABILITY</div><div class="v">832 dupes</div><div class="d">GPS retries found &amp; safely removed</div></div>
+
+<!-- undercurrents -->
+<div class="abs band" style="left:40px;top:952px;width:2320px;height:430px"></div>
+<div class="abs stage" style="left:70px;top:974px;color:#334155"><div class="num" style="background:#334155">∞</div>Undercurrents · what keeps the pipeline trustworthy</div>
+
+<div class="abs uc" style="left:70px;top:1024px;width:360px;border-color:#fecaca">
+ <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></svg>
+ <h4>Security</h4><p>one service account per tool (least privilege) · keys mounted at runtime, never in Git or the image</p></div>
+<div class="abs uc" style="left:450px;top:1024px;width:360px;border-color:#fde68a">
+ <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ca8a04" stroke-width="2"><path d="M5 12l4 4L19 6"/></svg>
+ <h4>Data quality</h4><p>53 dbt tests · source freshness gate · dedup of app retries and file re-reads</p></div>
+<div class="abs uc" style="left:830px;top:1024px;width:360px;border-color:#ddd6fe">
+ <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M6 8.5v7M8.3 7.2l7.4 3.6"/></svg>
+ <h4>CI / CD · GitHub Actions</h4><p>CI on pull request: sqlfluff + ruff · CD on merge: build &amp; push the Docker image</p></div>
+<div class="abs uc" style="left:1210px;top:1024px;width:360px;border-color:#bfdbfe">
+ <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M7 7V4h10v3"/></svg>
+ <h4>Docker image</h4><p>Airflow + separate dbt venv in one image · same environment on every machine</p></div>
+<div class="abs uc" style="left:1590px;top:1024px;width:360px;border-color:#e9d5ff">
+ <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="2"><path d="M4 4l7 4v8l-7-4zM13 8l7-4v8l-7 4zM9 2l6 3"/></svg>
+ <h4>Terraform · IaC</h4><p>bucket, datasets, service accounts &amp; IAM as code · remote state in GCS</p></div>
+<div class="abs uc" style="left:1970px;top:1024px;width:360px;border-color:#a7f3d0">
+ <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.6-.9-1.5-1.3-2.5-1.3-1.5 0-2.7.9-2.7 2s1 1.6 2.7 1.8 2.7.8 2.7 2-1.2 2-2.7 2c-1 0-1.9-.4-2.5-1.3M12 6.5v11"/></svg>
+ <h4>FinOps</h4><p>views + ephemeral models keep storage small · same region (europe-west3) · Airbyte/Airflow run locally</p></div>
+
+<div class="abs" style="left:70px;top:1238px;width:2260px;height:120px;display:flex;align-items:center;gap:22px">
+ <div style="font-size:15px;font-weight:800;letter-spacing:2px;color:#64748b;width:200px">ENVIRONMENTS</div>
+ <div class="lbl" style="font-size:17px;padding:14px 22px;border-color:#64748b;color:#1e293b">DEV · laptop · dev_* datasets</div>
+ <div style="font-size:26px;color:#64748b">→</div>
+ <div class="lbl" style="font-size:17px;padding:14px 22px;border-color:#a78bfa;color:#5b21b6">CI · GitHub · ci_* datasets</div>
+ <div style="font-size:26px;color:#64748b">→</div>
+ <div class="lbl" style="font-size:17px;padding:14px 22px;border-color:#34d399;color:#047857">PROD · Airflow · staging / marts</div>
+ <div style="font-size:16px;color:#64748b;margin-left:20px;line-height:1.4">all three read the same <b style="color:#1e293b">raw</b><br>only Airflow writes <b style="color:#1e293b">prod</b></div>
+ <div style="margin-left:auto;font-size:15px;color:#64748b;text-align:right;line-height:1.4">Batch by design: CDEBite's questions are daily,<br>so scheduled runs are fresh enough at low cost.</div>
+</div>
+</div><script>function fit(){var k=Math.min(innerWidth/2400,innerHeight/1420);document.getElementById('stage').style.transform='scale('+k+')';}addEventListener('resize',fit);fit();</script></body></html>
